@@ -1,0 +1,27 @@
+[project]
+name = "mlops-project-2026-groupe1"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Fares Karou",email = "fareskarou2@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas (>=3.1.2,<4.0.0)",
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "dvc (>=3.67.1,<4.0.0)",
+    "mlflow (>=3.18.0,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "jupyter (>=1.1.1,<2.0.0)",
+    "ruff (>=0.17.6,<0.18.0)",
+    "pre-commit (>=4.7.0,<5.0.0)"
+]
