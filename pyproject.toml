@@ -14,7 +14,8 @@ dependencies = [
     "mlflow (>=3.18.0,<4.0.0)",
     "fastapi (>=0.115)",
     "uvicorn[standard] (>=0.58.0,<0.59.0)",
-    "prefect (>=3.9.9,<4.0.0)"
+    "prefect (>=3.9.9,<4.0.0)",
+    "evidently (>=0.7.23,<0.8.0)"
 ]
 
 
