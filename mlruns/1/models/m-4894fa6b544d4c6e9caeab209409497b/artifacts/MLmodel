@@ -1,0 +1,24 @@
+artifact_path: file:///C:/Users/hp/Documents/mlops-project-2026-groupe1/mlruns/1/models/m-4894fa6b544d4c6e9caeab209409497b/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.1
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.18.0
+model_id: m-4894fa6b544d4c6e9caeab209409497b
+model_size_bytes: 45821837
+model_uuid: m-4894fa6b544d4c6e9caeab209409497b
+prompts: null
+run_id: 96671928738c4bee8422ea4e3dc8d0ee
+utc_time_created: '2026-12-26 19:37:38.733562'
