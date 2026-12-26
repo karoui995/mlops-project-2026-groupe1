@@ -1,0 +1,34 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install poetry
+      - run: poetry install --no-root --no-interaction
+      - run: poetry run ruff check src tests scripts
+      - name: Tests
+        shell: bash
+        run: poetry run pytest -q | tee pytest_report.txt
+      - uses: iterative/setup-cml@v2
+      - name: Publier le rapport avec CML
+        if: always()
+        shell: bash
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "## Résultats des tests" > report.md
+          echo '```' >> report.md
+          cat pytest_report.txt >> report.md
+          echo '```' >> report.md
+          cml comment create report.md
