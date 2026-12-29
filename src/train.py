@@ -33,9 +33,7 @@ def main():
     X, y = load()
     cat = X.select_dtypes(exclude="number").columns.tolist()
     num = X.select_dtypes(include="number").columns.tolist()
-    X_tr, X_te, y_tr, y_te = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=42
-    )
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment("fraudguard")
@@ -64,9 +62,7 @@ def main():
             proba = model.predict_proba(X_te)[:, 1]
             pred = (proba >= threshold).astype(int)
 
-            mlflow.log_params(
-                {"model": name, "threshold": threshold, "class_weight": "balanced"}
-            )
+            mlflow.log_params({"model": name, "threshold": threshold, "class_weight": "balanced"})
             mlflow.log_metrics(
                 {
                     "f1": f1_score(y_te, pred),

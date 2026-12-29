@@ -15,17 +15,13 @@ def main():
     reference, current = train_test_split(df, test_size=0.3, random_state=42)
 
     # Cas 1 : données de production semblables à l'entraînement
-    Report([DataDriftPreset()]).run(current, reference).save_html(
-        "reports/drift_stable.html"
-    )
+    Report([DataDriftPreset()]).run(current, reference).save_html("reports/drift_stable.html")
 
     # Cas 2 : dérive simulée (conducteurs plus âgés, franchises plus élevées)
     drifted = current.copy()
     drifted["Age"] = drifted["Age"] + 20
     drifted["Deductible"] = drifted["Deductible"] * 2
-    Report([DataDriftPreset()]).run(drifted, reference).save_html(
-        "reports/drift_simulated.html"
-    )
+    Report([DataDriftPreset()]).run(drifted, reference).save_html("reports/drift_simulated.html")
 
 
 if __name__ == "__main__":

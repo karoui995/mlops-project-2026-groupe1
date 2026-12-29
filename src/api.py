@@ -51,6 +51,4 @@ def predict(claim: Claim):
         raise HTTPException(status_code=422, detail=f"Champs manquants : {missing}")
     df = pd.DataFrame([claim.features])[state["columns"]]
     proba = float(state["model"].predict_proba(df)[0, 1])
-    return Prediction(
-        fraud_probability=proba, is_fraud=proba >= THRESHOLD, threshold=THRESHOLD
-    )
+    return Prediction(fraud_probability=proba, is_fraud=proba >= THRESHOLD, threshold=THRESHOLD)

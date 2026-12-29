@@ -3,6 +3,4 @@ import mlflow.sklearn
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
 model = mlflow.sklearn.load_model("models:/fraudguard@production")
-mlflow.sklearn.save_model(
-    model, "model", skops_trusted_types=["sklearn.tree._tree.Tree"]
-)
+mlflow.sklearn.save_model(model, "model", skops_trusted_types=["sklearn.tree._tree.Tree"])
