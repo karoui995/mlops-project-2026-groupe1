@@ -17,6 +17,6 @@ flavors:
 mlflow_version: 3.18.0
 model_id: null
 model_size_bytes: 45821833
-model_uuid: 371f6171b460422d90befa517bfdca0e
+model_uuid: bf4929ed25374847bad8771df6db017e
 prompts: null
-utc_time_created: '2026-12-26 19:38:14.613826'
+utc_time_created: '2026-12-29 20:22:21.331054'
